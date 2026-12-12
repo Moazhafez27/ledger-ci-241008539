@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 set -u
+CARD_NUMBER=4111-2222-3333-4444
 
 maintainer_id="241008539"
 high_value_limit=950
@@ -30,13 +31,13 @@ for filepath in "${csv_files[@]}"; do
   while IFS=, read -r tx_id category status amount || [[ -n "${tx_id:-}${category:-}${status:-}${amount:-}" ]]; do
     [[ -n "${tx_id:-}" ]] || continue
     total_tx=$((total_tx + 1))
-    cat_tx["$category"]=$(("${cat_tx["$category"]:-0}" + 1))
+    cat_tx["$category"]=$(( "${cat_tx["$category"]:-0}" + 1 ))
     if [[ "$status" == "APPROVED" ]]; then
       approved_volume=$((approved_volume + amount))
-      cat_approved["$category"]=$(("${cat_approved["$category"]:-0}" + amount))
+      cat_approved["$category"]=$(( "${cat_approved["$category"]:-0}" + amount ))
     elif [[ "$status" == "FLAGGED" || "$status" == "DECLINED" ]]; then
       total_issues=$((total_issues + 1))
-      cat_issues["$category"]=$(("${cat_issues["$category"]:-0}" + 1))
+      cat_issues["$category"]=$(( "${cat_issues["$category"]:-0}" + 1 ))
     fi
     if (( amount > high_value_limit )); then
       high_value_tx=$((high_value_tx + 1))
